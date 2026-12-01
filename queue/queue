@@ -1,0 +1,54 @@
+#include<iostream>
+using namespace std;
+#define size 5
+class Queue{
+    int arr[size];
+    int rear;
+    int front;
+    public:
+    Queue(){
+        rear=front=-1;
+    }
+    void enQueue(int val){
+        if(front==size-1){
+            cout<<"The quque is Underfall"<<endl;
+        }else{
+            front=0;
+            rear++;
+            arr[rear]=val;
+            cout<<"The push element is"<<val<<endl;
+        }
+    }
+    void deQueue(){
+        if(rear==front){
+            cout<<"The quque is Underfall"<<endl;
+        }else{
+            cout<<"The pop element is"<<arr[front]<<endl;
+            front++;
+        }
+    }
+    void front_ele(){
+        if(rear==front){
+            cout<<"The quque is Underfall"<<endl;
+        }else{
+            cout<<"The pop element is"<<arr[front]<<endl;
+        }
+    }
+    void rear_ele(){
+        if(rear==front){
+            cout<<"The quque is Underfall"<<endl;
+        }else{
+            cout<<"The pop element is"<<arr[rear]<<endl;
+        }
+    }
+};
+int main(){
+    Queue ll;
+    ll.enQueue(29);
+    ll.enQueue(50);
+    ll.enQueue(19);
+    ll.deQueue();
+    ll.front_ele();
+    ll.rear_ele();
+
+}
